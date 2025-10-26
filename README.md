@@ -10,6 +10,11 @@ A lightweight oracle dApp that uses Pyth data feeds to fetch real-time carbon cr
 - **Beautiful Dashboard**: Modern, responsive UI with live data visualization
 - **Fast Price Updates**: EVVM integration for high-frequency price updates
 - **Smart Contract Integration**: Deploy and interact with carbon credit oracles on-chain
+- **React 19 Performance**: Latest React features with optimized rendering
+- **Next.js 15 Features**: App Router, Server Components, and advanced optimizations
+- **PWA Support**: Install as a Progressive Web App
+- **Enhanced Security**: Built-in security headers and CSP protection
+- **SEO Optimized**: Sitemap, robots.txt, and meta tags for better discoverability
 
 ## 🚀 Quick Start
 
@@ -74,10 +79,12 @@ A lightweight oracle dApp that uses Pyth data feeds to fetch real-time carbon cr
 
 ### Frontend
 
-- **Next.js 14**: React framework with App Router
+- **Next.js 15**: Latest React framework with App Router and React 19
+- **React 19**: Latest React with improved performance and features
 - **Tailwind CSS**: Utility-first CSS framework
-- **TypeScript**: Type-safe development
+- **TypeScript 5.7**: Latest type-safe development
 - **Real-time Updates**: Live price feeds and emissions tracking
+- **PWA Support**: Progressive Web App capabilities
 
 ### Integration
 

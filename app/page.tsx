@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -61,7 +61,7 @@ export default function Home() {
   const [isConnected, setIsConnected] = useState(false)
   const [activeTab, setActiveTab] = useState('prices')
 
-  // Simulate real-time price updates
+  // Simulate real-time price updates with React 19 optimizations
   useEffect(() => {
     const interval = setInterval(() => {
       setCarbonPrices(prev => 
@@ -76,9 +76,21 @@ export default function Home() {
     return () => clearInterval(interval)
   }, [])
 
-  const totalOffsetValue = carbonPrices.reduce((sum, price) => {
-    return sum + (price.price * emissionsData.offsetCredits / 3) // Divide by 3 for demo
-  }, 0)
+  // Memoize expensive calculations
+  const totalOffsetValue = useMemo(() => {
+    return carbonPrices.reduce((sum, price) => {
+      return sum + (price.price * emissionsData.offsetCredits / 3) // Divide by 3 for demo
+    }, 0)
+  }, [carbonPrices, emissionsData.offsetCredits])
+
+  // Memoize callback functions
+  const handleTabChange = useCallback((value: string) => {
+    setActiveTab(value)
+  }, [])
+
+  const handleConnect = useCallback(() => {
+    setIsConnected(!isConnected)
+  }, [isConnected])
 
   return (
     <div className="min-h-screen">
@@ -101,7 +113,7 @@ export default function Home() {
                 {isConnected ? "Connected" : "Disconnected"}
               </Badge>
               <Button 
-                onClick={() => setIsConnected(!isConnected)}
+                onClick={handleConnect}
                 className="btn-primary"
               >
                 {isConnected ? "Disconnect" : "Connect Wallet"}
@@ -174,7 +186,7 @@ export default function Home() {
         </div>
 
         {/* Main Dashboard */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="prices" className="flex items-center space-x-2">
               <TrendingUp className="w-4 h-4" />
