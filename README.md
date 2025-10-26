@@ -121,11 +121,19 @@ npm run dev          # Start Next.js development server
 npm run build        # Build for production
 npm run start        # Start production server
 
-# Smart contracts
+# Smart contracts (Hardhat v3)
 npm run compile      # Compile contracts
 npm run test         # Run tests
-npm run deploy       # Deploy contracts
+npm run test:gas     # Run tests with gas reporting
+npm run coverage     # Run test coverage
+npm run deploy       # Deploy contracts locally
+npm run deploy:sepolia # Deploy to Sepolia testnet
+npm run deploy:mainnet # Deploy to mainnet
+npm run verify       # Verify contracts on Etherscan
 npm run node         # Start local Hardhat node
+npm run clean        # Clean build artifacts
+npm run size         # Check contract sizes
+npm run flatten      # Flatten contracts
 ```
 
 ### Project Structure
